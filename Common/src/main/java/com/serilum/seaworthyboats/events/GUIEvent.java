@@ -1,6 +1,6 @@
 package com.serilum.seaworthyboats.events;
 
-import com.natamus.collective.functions.GUIFunctions;
+import com.serilum.collective.functions.GUIFunctions;
 import com.serilum.seaworthyboats.block.ShipyardBlock;
 import com.serilum.seaworthyboats.block.ShipyardMode;
 import com.serilum.seaworthyboats.config.ConfigHandler;
@@ -11,8 +11,8 @@ import com.serilum.seaworthyboats.functions.ShipyardFunctions;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -72,13 +72,13 @@ public class GUIEvent {
 
 			for (int i = 0; i < rowHearts; i++) {
 				int xo = xRight - i * 8 - 9;
-				guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.HEART_VEHICLE_CONTAINER_SPRITE, xo, yo, 9, 9);
+				guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.HEART_VEHICLE_CONTAINER_SPRITE, xo, yo, 9, 9);
 				if (i * 2 + 1 + baseHealth < currentHealth) {
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.HEART_VEHICLE_FULL_SPRITE, xo, yo, 9, 9);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.HEART_VEHICLE_FULL_SPRITE, xo, yo, 9, 9);
 				}
 
 				if (i * 2 + 1 + baseHealth == currentHealth) {
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.HEART_VEHICLE_HALF_SPRITE, xo, yo, 9, 9);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.HEART_VEHICLE_HALF_SPRITE, xo, yo, 9, 9);
 				}
 			}
 
@@ -97,14 +97,14 @@ public class GUIEvent {
 			int armourY = guiGraphics.guiHeight() - 49;
 			for (int i = 0; i < 10; i++) {
 				int xo = xRight - i * 8 - 9;
-				guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.ARMOR_EMPTY_SPRITE, xo, armourY, 9, 9);
+				guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.ARMOR_EMPTY_SPRITE, xo, armourY, 9, 9);
 				if (i * 2 + 1 < armourHalves) {
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.ARMOR_FULL_SPRITE, xo, armourY, 9, 9);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.ARMOR_FULL_SPRITE, xo, armourY, 9, 9);
 				}
 				else if (i * 2 + 1 == armourHalves) {
 					// Fill half plate on its right edge
 					guiGraphics.enableScissor(xo + 4, armourY, xo + 9, armourY + 9);
-					guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ClientConstants.ARMOR_FULL_SPRITE, xo, armourY, 9, 9);
+					guiGraphics.blitSprite(GuiPipeline.TEXTURED, ClientConstants.ARMOR_FULL_SPRITE, xo, armourY, 9, 9);
 					guiGraphics.disableScissor();
 				}
 			}

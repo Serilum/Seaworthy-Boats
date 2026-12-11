@@ -1,6 +1,6 @@
 package com.serilum.seaworthyboats.functions;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.seaworthyboats.block.ShipyardBlock;
 import com.serilum.seaworthyboats.block.ShipyardMode;
 import com.serilum.seaworthyboats.config.ConfigHandler;

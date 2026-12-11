@@ -1,6 +1,6 @@
 package com.serilum.seaworthyboats.data;
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.seaworthyboats.config.ConfigHandler;
 import com.serilum.seaworthyboats.util.Reference;
 import net.minecraft.core.component.DataComponents;

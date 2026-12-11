@@ -1,7 +1,7 @@
 package com.serilum.seaworthyboats.config;
 
-import com.natamus.collective.config.DuskConfig;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.config.DuskConfig;
+import com.serilum.collective.services.Services;
 import com.serilum.seaworthyboats.util.Reference;
 
 import java.util.Arrays;

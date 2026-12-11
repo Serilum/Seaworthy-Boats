@@ -1,6 +1,6 @@
 package com.serilum.seaworthyboats.functions;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.seaworthyboats.config.ConfigHandler;
 import com.serilum.seaworthyboats.data.BoatTier;
 import net.minecraft.ChatFormatting;

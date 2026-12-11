@@ -1,8 +1,8 @@
 package com.serilum.seaworthyboats;
 
-import com.natamus.collective.functions.CreativeModeTabFunctions;
-import com.natamus.collective.globalcallbacks.CollectiveGuiCallback;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.CreativeModeTabFunctions;
+import com.serilum.collective.globalcallbacks.CollectiveGuiCallback;
+import com.serilum.collective.services.Services;
 import com.serilum.seaworthyboats.block.ShipyardBlock;
 import com.serilum.seaworthyboats.config.ConfigHandler;
 import com.serilum.seaworthyboats.data.SeaworthyBlocks;
@@ -12,10 +12,10 @@ import com.serilum.seaworthyboats.util.Reference;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import com.natamus.collective.translations.ServerTranslationPack;
+import com.serilum.collective.translations.ServerTranslationPack;
 
 public class ModCommon {
 
@@ -38,7 +38,7 @@ public class ModCommon {
 			modEventBusObject,
 			Identifier.fromNamespaceAndPath(Reference.MOD_ID, "shipyard"),
 			(properties) -> new ShipyardBlock(properties),
-			BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F, 3.0F).sound(SoundType.WOOD),
+			BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F, 3.0F).sound(BlockSoundSets.WOOD),
 			tabKey,
 			true
 		);

@@ -1,7 +1,7 @@
 package com.serilum.seaworthyboats;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.seaworthyboats.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.seaworthyboats.util.Reference;
 import net.neoforged.bus.api.IEventBus;
