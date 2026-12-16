@@ -13,10 +13,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -28,10 +27,10 @@ public class AbstractBoatMixin {
 		return ((AbstractBoat)(Object)this).getDamage();
 	}
 
-	@ModifyConstant(method = "controlBoat", constant = @Constant(floatValue = 0.04F))
-	public float controlBoat_tierSpeed(float original) {
+	@ModifyVariable(method = "controlBoat", at = @At(value = "STORE", ordinal = 2))
+	public float controlBoat_tierSpeed(float forwardAcceleration) {
 		AbstractBoat boat = (AbstractBoat)(Object)this;
-		return (float)(original * BoatTier.getSpeedMultiplier(BoatTier.getTier(boat)));
+		return (float)(forwardAcceleration * BoatTier.getSpeedMultiplier(BoatTier.getTier(boat)));
 	}
 
 	@Inject(method = "interact", at = @At("HEAD"), cancellable = true)
