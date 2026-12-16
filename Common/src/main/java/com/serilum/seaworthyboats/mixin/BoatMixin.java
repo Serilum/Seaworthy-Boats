@@ -11,9 +11,8 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -26,10 +25,10 @@ public class BoatMixin {
 		// Disable tick recovery
 	}
 
-	@ModifyConstant(method = "controlBoat", constant = @Constant(floatValue = 0.04F))
-	public float controlBoat_tierSpeed(float original) {
+	@ModifyVariable(method = "controlBoat", at = @At(value = "STORE", ordinal = 2))
+	public float controlBoat_tierSpeed(float forwardAcceleration) {
 		Boat boat = (Boat)(Object)this;
-		return (float)(original * BoatTier.getSpeedMultiplier(BoatTier.getTier(boat)));
+		return (float)(forwardAcceleration * BoatTier.getSpeedMultiplier(BoatTier.getTier(boat)));
 	}
 
 	@Inject(method = "interact(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;", at = @At("HEAD"), cancellable = true)
